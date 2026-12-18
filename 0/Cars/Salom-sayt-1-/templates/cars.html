@@ -1,0 +1,358 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Cars | Premium Showroom</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #090b10;
+    color: #fff;
+    padding: 55px 7%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #d6ad60;
+}
+
+.header p {
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.heading span {
+    color: #d6ad60;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.heading h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-top: 12px;
+    font-weight: 800;
+}
+
+.heading p {
+    color: #888;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+.cars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #13161e;
+    border: 1px solid #292d37;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #d6ad60;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.image {
+    position: relative;
+    overflow: hidden;
+    height: 230px;
+}
+
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.card:hover .image img {
+    transform: scale(1.08);
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #d6ad60;
+    color: #111;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.details {
+    padding: 23px;
+}
+
+.category {
+    color: #d6ad60;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.details h2 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.description {
+    color: #9297a2;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.specs {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px 0;
+    margin-top: 15px;
+    border-top: 1px solid #292d37;
+    border-bottom: 1px solid #292d37;
+}
+
+.spec {
+    text-align: center;
+    font-size: 11px;
+    color: #8f95a1;
+}
+
+.spec strong {
+    display: block;
+    color: white;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    gap: 10px;
+}
+
+.price small {
+    color: #9297a2;
+    font-size: 11px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.price strong {
+    color: #d6ad60;
+    font-size: 21px;
+}
+
+.btn {
+    background: #d6ad60;
+    color: #111;
+    border: none;
+    padding: 12px 17px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #fff;
+    transform: scale(1.04);
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    margin-top: 55px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 950px) {
+    .cars {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 620px) {
+    body {
+        padding: 30px 5%;
+    }
+
+    .cars {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">LUXURY<span>.</span></div>
+    <p>PREMIUM AUTOMOTIVE COLLECTION</p>
+</header>
+
+<section class="heading">
+    <span>EXCLUSIVE COLLECTION</span>
+    <h1>Discover Your Dream Car.</h1>
+    <p>Eng yuqori darajadagi avtomobillar. Zamonaviy texnologiya,<br>
+    kuchli dvigatel va mukammal dizayn.</p>
+</section>
+
+<main class="cars">
+
+    <!-- Mercedes -->
+    <div class="card">
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1000" alt="Mercedes-Benz">
+            <span class="tag">BEST SELLER</span>
+        </div>
+
+        <div class="details">
+            <span class="category">MERCEDES-BENZ</span>
+            <h2>Mercedes S-Class</h2>
+            <p class="description">
+                Hashamat, qulaylik va ilg‘or texnologiyalar uyg‘unligi.
+            </p>
+
+            <div class="specs">
+                <div class="spec">Engine<strong>3.0L</strong></div>
+                <div class="spec">Power<strong>367 HP</strong></div>
+                <div class="spec">Year<strong>2025</strong></div>
+            </div>
+
+            <div class="bottom">
+                <div class="price">
+                    <small>Starting price</small>
+                    <strong>$120,000</strong>
+                </div>
+                <button class="btn" onclick="showCar('Mercedes S-Class')">Explore ↗</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BMW -->
+    <div class="card">
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000" alt="BMW">
+            <span class="tag">SPORT EDITION</span>
+        </div>
+
+        <div class="details">
+            <span class="category">BMW</span>
+            <h2>BMW M4 Competition</h2>
+            <p class="description">
+                Sport xarakteri, kuchli tezlanish va dinamik boshqaruv.
+            </p>
+
+            <div class="specs">
+                <div class="spec">Engine<strong>3.0L</strong></div>
+                <div class="spec">Power<strong>510 HP</strong></div>
+                <div class="spec">Year<strong>2025</strong></div>
+            </div>
+
+            <div class="bottom">
+                <div class="price">
+                    <small>Starting price</small>
+                    <strong>$85,000</strong>
+                </div>
+                <button class="btn" onclick="showCar('BMW M4 Competition')">Explore ↗</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Porsche -->
+    <div class="card">
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000" alt="Porsche">
+            <span class="tag">PREMIUM</span>
+        </div>
+
+        <div class="details">
+            <span class="category">PORSCHE</span>
+            <h2>Porsche 911 Carrera</h2>
+            <p class="description">
+                Sport avtomobillar olamidagi o‘ziga xos dizayn va qudrat.
+            </p>
+
+            <div class="specs">
+                <div class="spec">Engine<strong>3.0L</strong></div>
+                <div class="spec">Power<strong>388 HP</strong></div>
+                <div class="spec">Year<strong>2025</strong></div>
+            </div>
+
+            <div class="bottom">
+                <div class="price">
+                    <small>Starting price</small>
+                    <strong>$125,000</strong>
+                </div>
+                <button class="btn" onclick="showCar('Porsche 911 Carrera')">Explore ↗</button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 LUXURY AUTOMOTIVE — ALL RIGHTS RESERVED
+</footer>
+
+<script>
+function showCar(name) {
+    alert("Siz " + name + " avtomobilini tanladingiz!");
+}
+</script>
+
+</body>
+</html>
+
+{% endblock %}
